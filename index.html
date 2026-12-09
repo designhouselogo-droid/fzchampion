@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>December 2026</title>
+<style>
+  *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f4f6f8;display:flex;justify-content:center;padding:24px;margin:0}
+  .wrap{width:100%;max-width:900px;display:flex;flex-direction:column;gap:16px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fc{background:#fff;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.06);overflow:hidden;border:1px solid #e5e7eb}
+  .fh{background:#22c55e;color:#052e16;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+  .fb{background:rgba(0,0,0,.14);padding:3px 9px;border-radius:99px;font-size:11px}
+  .kurang .fh{background:#f97316;color:#fff}.sakit .fh{background:#ef4444;color:#fff}
+  .kurang .fb,.sakit .fb{background:rgba(255,255,255,.22);color:#fff}
+  .prestasi .fh{background:#eab308;color:#422006}
+  .fbody{padding:14px 16px;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+  ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  li{font-size:14px;font-weight:600;color:#1f2937;display:flex;align-items:center;gap:8px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0}
+  .prestasi .dot{background:#ca8a04}
+  .sc{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 3px 10px rgba(0,0,0,.06);display:flex;align-items:center;gap:12px;border-left:5px solid #2563eb}
+  .sc.red{border-left-color:#dc2626}.sc.grn{border-left-color:#16a34a}
+  .si{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;background:#eff6ff;color:#2563eb}
+  .sc.red .si{background:#fef2f2;color:#dc2626}.sc.grn .si{background:#f0fdf4;color:#16a34a}
+  .sn{font-size:24px;font-weight:800;line-height:1.1}.sl{font-size:11px;font-weight:700;color:#6b7280;margin-top:2px}
+  .cal{background:#fff;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.08);overflow:hidden}
+  .ch{background:#2563eb;color:#fff;text-align:center;padding:16px}.ch h1{margin:0;font-size:22px}
+  .cg{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #e5e7eb}
+  .dn{background:#f9fafb;font-weight:700;text-align:center;padding:9px;border-bottom:1px solid #e5e7eb;border-right:1px solid #e5e7eb;font-size:13px}
+  .dc{min-height:100px;padding:7px;border-bottom:1px solid #e5e7eb;border-right:1px solid #e5e7eb;display:flex;flex-direction:column}
+  .emp{background:#f9fafb}.wk{background:#fef2f2}.wk .num{color:#dc2626}
+  .p0bg{background:#d1d5db!important}.p3bg{background:#bbf7d0!important}
+  .num{font-weight:700;font-size:15px}.lbl{font-size:11px;color:#6b7280;margin-bottom:4px}
+  .ai{font-size:12px;font-weight:600;display:flex;gap:4px;margin-top:3px}.p0{color:#374151}.p1{color:#dc2626}.p2{color:#d97706}.p3{color:#15803d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="g3">
+    <div class="fc"><div class="fh"><span>KEGIATAN</span><span class="fb">ACTIVE</span></div><div class="fbody"><ul id="kList"><li><span class="dot"></span><span>-</span></li></ul></div></div>
+    <div class="fc" id="stCard"><div class="fh"><span>STATUS</span><span class="fb" id="stBdg">SEHAT</span></div><div class="fbody"><div style="display:flex;align-items:center;gap:12px"><span id="stIco" style="font-size:32px">💪</span><div><div id="stVal" style="font-size:19px;font-weight:800">Sehat</div><div style="font-size:12px;color:#6b7280">Status terkini</div></div></div></div></div>
+    <div class="fc prestasi"><div class="fh"><span>PRESTASI</span><span class="fb">🏆</span></div><div class="fbody"><ul id="pList"><li><span class="dot"></span><span>-</span></li></ul></div></div>
+  </div>
+  <div class="g3">
+    <div class="sc"><div class="si">☰</div><div><div class="sn" id="c1">0</div><div class="sl">PEMBINAAN</div></div></div>
+    <div class="sc red"><div class="si">⚠</div><div><div class="sn" id="c2">0</div><div class="sl">ASAS</div></div></div>
+    <div class="sc grn"><div class="si">▶</div><div><div class="sn" id="c3">0</div><div class="sl">PEMBINAAN PENGGANTI</div></div></div>
+  </div>
+  <div class="cal"><div class="ch"><h1>December 2026</h1></div><div class="cg" id="cg"></div></div>
+</div>
+<script>
+const cg=document.getElementById('cg'),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],full=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+days.forEach(d=>cg.innerHTML+=`<div class="dn">${d}</div>`);
+for(let i=0;i<new Date(2026,11,1).getDay();i++)cg.innerHTML+=`<div class="dc emp"></div>`;
+for(let d=1;d<=31;d++){let w=new Date(2026,11,d).getDay();cg.innerHTML+=`<div class="dc ${w==0||w==6?'wk':''}" id="c-12/${d}/2026"><div class="num">${d}</div><div class="lbl">${full[w]}</div><div id="a-12/${d}/2026"></div></div>`;}
+fetch('./activity.csv').then(r=>r.text()).then(t=>{
+  let L=t.trim().split(/\r?\n/),sep=L[0].includes(';')?';':',',H=L[0].split(sep).map(x=>x.trim().toUpperCase()),ki=H.indexOf('KEGIATAN'),si=H.indexOf('STATUS'),pi=H.indexOf('PRESTASI'),kA=[],pA=[],st='',n1=0,n2=0,n3=0;
+  for(let i=1;i<L.length;i++){
+    if(!L[i].trim())continue;let C=L[i].split(sep),dt=(C[0]||'').trim(),box=document.getElementById('a-'+dt),cel=document.getElementById('c-'+dt);
+    if(ki>-1&&C[ki]&&C[ki].trim()&&!kA.includes(C[ki].trim()))kA.push(C[ki].trim());
+    if(si>-1&&C[si]&&C[si].trim())st=C[si].trim();
+    if(pi>-1&&C[pi]&&C[pi].trim()&&!pA.includes(C[pi].trim()))pA.push(C[pi].trim());
+    let lim=Math.min(C.length,ki>-1?ki:99,si>-1?si:99,pi>-1?pi:99);
+    for(let j=1;j<lim;j+=2){
+      let a=(C[j]||'').trim(),p=(C[j+1]||'').trim();if(!a)continue;
+      if(a.toLowerCase()=='pembinaan')n1++;if(a.toLowerCase()=='asas')n2++;if(a.toLowerCase()=='pembinaan pengganti')n3++;
+      if(box){
+        let ic=p=='1'?'⚠':p=='2'?'🚩':p=='3'?'🌴':'•';
+        if(p=='0'&&cel)cel.classList.add('p0bg');
+        if(p=='3'&&cel)cel.classList.add('p3bg');
+        box.innerHTML+=`<div class="ai p${p}"><span>${ic}</span><span>${a}</span></div>`;
+      }
+    }
+  }
+  if(kA.length)document.getElementById('kList').innerHTML=kA.map(x=>`<li><span class="dot"></span><span>${x}</span></li>`).join('');
+  if(pA.length)document.getElementById('pList').innerHTML=pA.map(x=>`<li><span class="dot"></span><span>${x}</span></li>`).join('');
+  let sL=st.toLowerCase(),sc=document.getElementById('stCard');
+  if(sL=='kurang sehat'){sc.className='fc kurang';stBdg.textContent='KURANG SEHAT';stIco.innerHTML='🤧';stVal.textContent=st;}
+  else if(sL=='sakit'){sc.className='fc sakit';stBdg.textContent='SAKIT';stIco.innerHTML='🤒';stVal.textContent=st;}
+  else if(st){stBdg.textContent=st.toUpperCase();stVal.textContent=st;}
+  c1.textContent=n1;c2.textContent=n2;c3.textContent=n3;
+});
+</script>
+</body>
+</html>
